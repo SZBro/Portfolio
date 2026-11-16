@@ -44,8 +44,8 @@ const cards = [
   {
     number: 5,
     artifact: "The Moonshot",
-    title: "CI failure debugger for humans and agents",
-    description: "A free, local tool that turns a failed GitHub Actions log into a cause chain with every step linked to its log lines. Humans get a visual view; AI agents get it through an MCP server, so they can debug CI without reading thousands of lines. Grows out of Artifact 3.",
+    title: "Rotten Tomatoes market predictor",
+    description: "A two-person project: an AI pipeline that predicts a film's final Rotten Tomatoes score and compares it to Kalshi prediction-market prices. It combines a pre-release model (LightGBM on director, genre and release data from Wikidata), an LLM that labels new critic reviews Fresh or Rotten before Rotten Tomatoes counts them, and a Bayesian updater that turns the reviews so far into odds for each score threshold. Results are checked with leak-free backtests against the market's own odds, then paper trading. In planning: the design docs (pipeline, tech stack, database schema) are written, and no code has been built yet.",
     link: "",
     reflection: "",
     status: "idea"

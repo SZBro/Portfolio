@@ -131,3 +131,16 @@ Live site: https://szbro.github.io/Portfolio/
 - Built with Phaser 3 and Vite, plain JavaScript. Planned together in a shared
   Google Doc (one brainstorm section each, then a "Finalized" section).
 - Card links to the GitHub repo and its LOG.md. Reflection still to write.
+
+---
+
+## 2026-11-15
+
+### Artifact 5 card (The Moonshot)
+- Replaced the CI failure debugger placeholder with the new Moonshot topic: an AI
+  pipeline that predicts Rotten Tomatoes scores and compares them to Kalshi markets.
+- Two-person team. Planning so far is documentation only (pipeline, design rules,
+  per-component details, tech stack, database schema draft) in a shared Google Doc.
+- No code yet, so the card stays `status: "idea"` with no link, repo or reflection.
+- When building starts: add the repo and LOG.md links, then set `status: "live"`
+  and write the reflection once it's finished.
