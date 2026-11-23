@@ -144,3 +144,16 @@ Live site: https://szbro.github.io/Portfolio/
 - No code yet, so the card stays `status: "idea"` with no link, repo or reflection.
 - When building starts: add the repo and LOG.md links, then set `status: "live"`
   and write the reflection once it's finished.
+
+---
+
+## 2026-11-22
+
+### Artifact 5 card (The Moonshot): Week 1 progress
+- Rewrote the description for Week 1 (data infrastructure, Nov 16–22): append-only
+  SQLite schema, read-only Kalshi client, 15-minute live collector with order-book
+  depth, hardened Linode server with systemd timers and nightly backups, and a
+  history backfill of all 1,647 KXRT markets across 107 films.
+- Made clear it's simulation only: Kalshi is read-only public data, no account or trades.
+- Code now exists, so the card is `status: "live"`, with links to the repo
+  (github.com/SZBro/rt-forecast) and its LOG.md. No reflection yet.

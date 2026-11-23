@@ -45,9 +45,11 @@ const cards = [
     number: 5,
     artifact: "The Moonshot",
     title: "Rotten Tomatoes market predictor",
-    description: "A two-person project: an AI pipeline that predicts a film's final Rotten Tomatoes score and compares it to Kalshi prediction-market prices. It combines a pre-release model (LightGBM on director, genre and release data from Wikidata), an LLM that labels new critic reviews Fresh or Rotten before Rotten Tomatoes counts them, and a Bayesian updater that turns the reviews so far into odds for each score threshold. Results are checked with leak-free backtests against the market's own odds, then paper trading. In planning: the design docs (pipeline, tech stack, database schema) are written, and no code has been built yet.",
+    description: "A two-person project with my teammate Chris: predict a film's final Rotten Tomatoes score and test whether those odds beat Kalshi prediction-market prices. Simulation only: Kalshi is a read-only public data source, with no account and no real trades. Week 1 built the data infrastructure in Python and SQLite: a database where time-series data is only ever added, never overwritten; a rate-limited Kalshi client that saves every raw response; a collector on a hardened Linux server that snapshots about 150 markets and their order books every 15 minutes, with nightly backups; and a backfill of settlement results and hourly prices for all 1,647 markets across 107 films back to Dec 2025. Next: matching titles to review data, baseline models, and tests proving the backtests never see the future.",
     link: "",
+    repo: "https://github.com/SZBro/rt-forecast",
+    log: "https://github.com/SZBro/rt-forecast/blob/main/LOG.md",
     reflection: "",
-    status: "idea"
+    status: "live"
   }
 ];
