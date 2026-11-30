@@ -41,6 +41,20 @@ cards.forEach((card) => {
     box.appendChild(a);
   }
 
+  // optional progress sections, newest first, each collapsible
+  (card.weeks || []).forEach((week) => {
+    const details = el("details", "reflection week");
+    details.appendChild(el("summary", "mono", week.heading));
+    (week.paragraphs || []).forEach((text) => details.appendChild(el("p", "", text)));
+    if (week.items) {
+      const list = el("ul");
+      week.items.forEach((item) => list.appendChild(el("li", "", item)));
+      details.appendChild(list);
+    }
+    (week.after || []).forEach((text) => details.appendChild(el("p", "", text)));
+    box.appendChild(details);
+  });
+
   if (card.reflection) {
     const details = el("details", "reflection");
     details.appendChild(el("summary", "mono", "reflection"));

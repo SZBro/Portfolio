@@ -45,7 +45,32 @@ const cards = [
     number: 5,
     artifact: "The Moonshot",
     title: "Rotten Tomatoes market predictor",
-    description: "A two-person project with my teammate Chris: predict a film's final Rotten Tomatoes score and test whether those odds beat Kalshi prediction-market prices. Simulation only: Kalshi is a read-only public data source, with no account and no real trades. Week 1 built the data infrastructure in Python and SQLite: a database where time-series data is only ever added, never overwritten; a rate-limited Kalshi client that saves every raw response; a collector on a hardened Linux server that snapshots about 150 markets and their order books every 15 minutes, with nightly backups; and a backfill of settlement results and hourly prices for all 1,647 markets across 107 films back to Dec 2025. Next: matching titles to review data, baseline models, and tests proving the backtests never see the future.",
+    description: "A two-person project with my teammate Chris: predict a film's final Rotten Tomatoes score and test whether those odds beat Kalshi prediction-market prices. Simulation only: Kalshi is a read-only public data source, with no account and no real trades.",
+    weeks: [
+      {
+        heading: "week 3 · nov 23–29 · evaluation and the market's bar",
+        paragraphs: [
+          "Last week's feedback asked for a first comparison of forecasts against Kalshi prices. This week I built the tools to make that comparison fair, and used them to measure how good Kalshi's own odds are: the bar our forecasts have to beat."
+        ],
+        items: [
+          "Splits by film and by time: 1,655 markets grouped by film (one film's threshold markets are nearly the same bet), split into train (58), dev (20), test (17) and live (11) films by settlement date, with fixed cutoffs. Nothing trains on the future, and test stays untouched until the end.",
+          "Evaluation toolkit: Brier score and log loss (proper scoring rules), calibration plots, bootstrap confidence intervals that resample whole films, and walk-forward rounds to check results across seasons. Every model is scored with the same code.",
+          "First result, market Brier score on dev films (lower is better; always guessing 50% scores 0.250): 0.131 at 7 days before settlement (95% CI 0.100–0.168), 0.028 at 3 days, 0.013 at 24 hours. On contested markets (priced 5–95%): 0.204, 0.137, 0.111.",
+          "What it means: Kalshi is very accurate by the final day. A week out, and on close-call thresholds, it's much less certain, so any edge we find is most likely early, around when review embargoes lift.",
+          "No look-ahead: each price is the latest one known at that time, never one from after trading closed, and the test set is refused until the final evaluation."
+        ],
+        after: [
+          "Next (Week 4): score our own forecasts side by side with the market on the same dev films: a base-rate forecast first, then the Beta-Binomial live updater. Our models also need review data from my teammate's tasks (Kaggle import and the RT scraper).",
+          "Stack added this week: numpy, matplotlib."
+        ]
+      },
+      {
+        heading: "week 1 · nov 16–22 · data infrastructure",
+        paragraphs: [
+          "Week 1 built the data infrastructure in Python and SQLite: a database where time-series data is only ever added, never overwritten; a rate-limited Kalshi client that saves every raw response; a collector on a hardened Linux server that snapshots about 150 markets and their order books every 15 minutes, with nightly backups; and a backfill of settlement results and hourly prices for all 1,647 markets across 107 films back to Dec 2025. Next: matching titles to review data, baseline models, and tests proving the backtests never see the future."
+        ]
+      }
+    ],
     link: "",
     repo: "https://github.com/SZBro/rt-forecast",
     log: "https://github.com/SZBro/rt-forecast/blob/main/LOG.md",

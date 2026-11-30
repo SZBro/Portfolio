@@ -157,3 +157,15 @@ Live site: https://szbro.github.io/Portfolio/
 - Made clear it's simulation only: Kalshi is read-only public data, no account or trades.
 - Code now exists, so the card is `status: "live"`, with links to the repo
   (github.com/SZBro/rt-forecast) and its LOG.md. No reflection yet.
+
+---
+
+## 2026-11-29
+
+### Artifact 5 card (The Moonshot): Week 3 progress
+- Cards can now have a `weeks` list: collapsible progress sections, newest first
+  (rendered in app.js, styled like the reflection toggle).
+- The Moonshot card's description is now just the project intro. The Week 1 text
+  moved unchanged into a "week 1 · nov 16–22" section.
+- Added "week 3 · nov 23–29 · evaluation and the market's bar": film-and-time splits,
+  the evaluation toolkit, and the first result (Kalshi's own Brier scores on dev films).
