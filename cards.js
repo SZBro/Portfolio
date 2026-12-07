@@ -81,9 +81,15 @@ const cards = [
         ]
       },
       {
-        heading: "week 1 · nov 16–22 · data infrastructure",
+        heading: "week 2 · nov 16–22 · data infrastructure",
         paragraphs: [
-          "Week 1 built the data infrastructure in Python and SQLite: a database where time-series data is only ever added, never overwritten; a rate-limited Kalshi client that saves every raw response; a collector on a hardened Linux server that snapshots about 150 markets and their order books every 15 minutes, with nightly backups; and a backfill of settlement results and hourly prices for all 1,647 markets across 107 films back to Dec 2025. Next: matching titles to review data, baseline models, and tests proving the backtests never see the future."
+          "Week 2 built the data infrastructure in Python and SQLite: a database where time-series data is only ever added, never overwritten; a rate-limited Kalshi client that saves every raw response; a collector on a hardened Linux server that snapshots about 150 markets and their order books every 15 minutes, with nightly backups; and a backfill of settlement results and hourly prices for all 1,647 markets across 107 films back to Dec 2025. Next: matching titles to review data, baseline models, and tests proving the backtests never see the future."
+        ]
+      },
+      {
+        heading: "week 1 · nov 9–15 · planning",
+        paragraphs: [
+          "Planning only, no code yet. We designed an AI pipeline: a pre-release model (LightGBM on director, genre and release data from Wikidata), an LLM that labels new critic reviews Fresh or Rotten before Rotten Tomatoes counts them, and a Bayesian updater that turns the reviews so far into odds for each score threshold. Results would be checked with leak-free backtests against the market's own odds, then simulated trading. By the end of the week the design docs (pipeline, tech stack, database schema) were written."
         ]
       }
     ],

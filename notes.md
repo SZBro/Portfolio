@@ -182,3 +182,10 @@ Live site: https://szbro.github.io/Portfolio/
   0.236 vs. 0.131 at 7 days), which is the baseline the real models must beat.
 - Only the live updater (#28) was merged when this was written. The trader, CI and
   RSS collector are marked "in review"; drop that once they merge.
+
+### Week numbering fixed to the class calendar
+- The card's Nov 16–22 section was labeled "week 1" (the project roadmap's numbering),
+  but on the class calendar it's Week 2, which is why the card jumped from 1 to 3.
+- Renamed it to "week 2" (only "Week 1 built" in its text became "Week 2 built"), and
+  added "week 1 · nov 9–15 · planning" from the planning-stage card text.
+- LOG.md starts on Nov 16, so it had no separate Week 2 work to add.
