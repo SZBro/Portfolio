@@ -169,3 +169,16 @@ Live site: https://szbro.github.io/Portfolio/
   moved unchanged into a "week 1 · nov 16–22" section.
 - Added "week 3 · nov 23–29 · evaluation and the market's bar": film-and-time splits,
   the evaluation toolkit, and the first result (Kalshi's own Brier scores on dev films).
+
+---
+
+## 2026-12-06
+
+### Artifact 5 card (The Moonshot): Week 4 progress
+- Added "week 4 · nov 30–dec 6 · first forecast vs. the market" above Week 3.
+  Weeks 1 and 3 are unchanged.
+- Leads with the professor's request: the first comparison of our forecasts against
+  Kalshi prices. A prior-only forecast loses to the market at every horizon (Brier
+  0.236 vs. 0.131 at 7 days), which is the baseline the real models must beat.
+- Only the live updater (#28) was merged when this was written. The trader, CI and
+  RSS collector are marked "in review"; drop that once they merge.

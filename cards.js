@@ -48,6 +48,22 @@ const cards = [
     description: "A two-person project with my teammate Chris: predict a film's final Rotten Tomatoes score and test whether those odds beat Kalshi prediction-market prices. Simulation only: Kalshi is a read-only public data source, with no account and no real trades.",
     weeks: [
       {
+        heading: "week 4 · nov 30–dec 6 · first forecast vs. the market",
+        paragraphs: [
+          "Last week's feedback asked for a first comparison of our forecasts against Kalshi prices. This week we made one: a prior-only forecast, run through our Beta-Binomial live updater and scored against Kalshi's own price on the same markets at the same moments, on the 20 held-out dev films. With no reviews yet, every film gets the same starting guess (p = 0.676, strength 3.1), fit only on 57 earlier train films."
+        ],
+        items: [
+          "Result, Brier score (lower is better), ours vs. Kalshi: 0.236 vs. 0.131 at 7 days before settlement (229 markets), 0.256 vs. 0.028 at 3 days, 0.267 vs. 0.013 at 24 hours. On contested markets (priced 5–95%) at 7 days: 0.296 vs. 0.204. The market wins at every horizon, and film-level bootstrap 90% intervals exclude zero (7-day gap +0.105 [+0.057, +0.151]).",
+          "What it means: a forecast that knows nothing about the specific film can't beat traders who do. It's the honest baseline our real models must beat. The market's lead also grows fast in the last 3 days, so any edge for us is most likely about a week out.",
+          "Beta-Binomial live updater (merged): turns a prior plus the reviews so far into the chance the final score clears each Kalshi threshold, using Monte Carlo. Review caught an overconfidence bug: the number of remaining reviews is now conditioned on more reviews still coming.",
+          "In review: a simulated trader (buys at the ask, sells at the bid, Kalshi's fee formula, never fills more than the order book showed, 1/4 Kelly sizing inside caps, stale-data check, no duplicate trades after a restart; simulation only, no Kalshi account), and CI that runs ruff and pytest on every PR.",
+          "Data ethics: we dropped Rotten Tomatoes scraping. robots.txt allows it, but RT's Terms of Use ban scrapers and data mining, so the terms win. Of 17 critic RSS feeds, only 2 (/Film and NPR) allow automated use, so the RSS collector (in review) uses just those. A Bluesky critic collector (public posts, allowed by Bluesky's terms) is planned as the main live review source."
+        ],
+        after: [
+          "Next (Week 5, final): LightGBM prior and review classifier, a backtest runner with the simulated trader, calibration, the final test-set evaluation, and the final report and presentation. The rest of the project is planned as issues, with a model freeze on Dec 14 and a single final test-set run on Dec 15."
+        ]
+      },
+      {
         heading: "week 3 · nov 23–29 · evaluation and the market's bar",
         paragraphs: [
           "Last week's feedback asked for a first comparison of forecasts against Kalshi prices. This week I built the tools to make that comparison fair, and used them to measure how good Kalshi's own odds are: the bar our forecasts have to beat."
