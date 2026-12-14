@@ -124,7 +124,7 @@ const cards = [
     link: "https://szbro.github.io/RoomFit/",
     repo: "https://github.com/SZBro/RoomFit",
     log: "https://github.com/SZBro/RoomFit/blob/main/LOG.md",
-    reflection: "My girlfriend and I are moving in together, and we're trying to lay out the apartment and buy things that actually fit it. We needed something like RoomFit to try different layouts and see whether everything fits inside a 2D plan of our apartment. I find it much easier to adjust and change things on screen than to cut pieces out of paper. I built it in one evening with Claude, starting with questions about the stack, units and features before writing any code, and I reused the CLAUDE.md, LOG.md and GitHub Pages setup from Mathle. Not everything went smoothly: the first preview showed an empty page because the script never ran, and room labels were drawn on top of the furniture. Next I want to add tracing over the listing's floor plan, and use it to plan where everything goes.",
+    reflection: "My girlfriend and I are moving in together, and we're trying to lay out the apartment and buy things that actually fit it. We needed something like RoomFit to try different layouts and see whether everything fits inside a 2D plan of our apartment. I find it much easier to adjust and change things on screen than to cut pieces out of paper. I built it in one evening with Claude, starting with questions about the stack, units and features before writing any code. Not everything went smoothly: the first preview showed an empty page because the script never ran, and room labels were drawn on top of the furniture. Next I want to add tracing over the listing's floor plan, and use it to plan where everything goes.",
 
     status: "live"
   }
