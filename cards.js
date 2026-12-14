@@ -48,6 +48,23 @@ const cards = [
     description: "A two-person project with my teammate Chris: predict a film's final Rotten Tomatoes score and test whether those odds beat Kalshi prediction-market prices. Simulation only: Kalshi is a read-only public data source, with no account and no real trades.",
     weeks: [
       {
+        heading: "week 5 · dec 7–13 · backtest, safety gate, and the one test run",
+        paragraphs: [
+          "The final week turned the forecast into a full simulated trading system and gave it one honest test. The backtest replays history through the exact same code the live job runs, so every number below is what the live system would have done, with no look-ahead."
+        ],
+        items: [
+          "Final result, on 17 test films held back all project and scored exactly once with a setup frozen beforehand: our Brier score 0.264 vs. Kalshi's 0.028 (lower is better; 90% interval of the gap +0.19 to +0.28). We did not beat the market.",
+          "Trading on it anyway would have lost money: without our safety gate, the simulated trader made 703 trades and lost $523.75, a third of what it spent, close to the −35.5% we saw on dev.",
+          "The safety gate (\"no proven edge, no trade\") opens a horizon for trading only if the model beat the market there on dev data, with a confidence interval entirely below zero. Our model never did, so the gate blocked all 852 test decisions: $0 lost on films it had never seen.",
+          "Lesson in honest evaluation: in-sample calibration looked like it cut dev losses by three quarters. Scored forward in time, the only way a real trader could use it, it cut them by a quarter, mostly by betting smaller. Every number we report is out-of-sample.",
+          "Chris trained a LightGBM prior on Kaggle Rotten Tomatoes data; it scored worse than our simple prior on dev, so it wasn't adopted. Our leading suspect, not yet confirmed, is a train/serve mismatch: the training films' features and the 2026 films' features come from different sources with different labels.",
+          "Also shipped: calibration (isotonic and Platt), a Streamlit dashboard, a live prediction job for the server, written deploy steps, and a test-set tool that refuses to run twice."
+        ],
+        after: [
+          "Full write-up: docs/results.md in the repo. Next, if we keep going: train the film-level prior on Kalshi-era films, feed live critic reviews through our classifier into the updater, and run the live job on the server against real order-book depth."
+        ]
+      },
+      {
         heading: "week 4 · nov 30–dec 6 · first forecast vs. the market",
         paragraphs: [
           "Last week's feedback asked for a first comparison of our forecasts against Kalshi prices. This week we made one: a prior-only forecast, run through our Beta-Binomial live updater and scored against Kalshi's own price on the same markets at the same moments, on the 20 held-out dev films. With no reviews yet, every film gets the same starting guess (p = 0.676, strength 3.1), fit only on 57 earlier train films."
@@ -93,7 +110,7 @@ const cards = [
         ]
       }
     ],
-    link: "",
+    link: "https://github.com/SZBro/rt-forecast/blob/main/docs/results.md",
     repo: "https://github.com/SZBro/rt-forecast",
     log: "https://github.com/SZBro/rt-forecast/blob/main/LOG.md",
     reflection: "",
