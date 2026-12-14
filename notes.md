@@ -189,3 +189,19 @@ Live site: https://szbro.github.io/Portfolio/
 - Renamed it to "week 2" (only "Week 1 built" in its text became "Week 2 built"), and
   added "week 1 · nov 9–15 · planning" from the planning-stage card text.
 - LOG.md starts on Nov 16, so it had no separate Week 2 work to add.
+
+---
+
+## 2026-12-13
+
+### Card 6: Extra Artifact (RoomFit)
+- Added a sixth card for the extra artifact: RoomFit, a 2D apartment layout
+  planner built for my move (draw rooms to scale, place furniture with real sizes,
+  warnings for overlaps, walls and door swings).
+- Built with Claude Code in plain HTML/CSS/JS; uses the same CLAUDE.md / LOG.md /
+  GitHub Pages setup as Mathle.
+- Card links to the live site (szbro.github.io/RoomFit), the repo and its LOG.md.
+  Labeled "Extra Artifact" since it isn't one of the five assigned artifacts.
+- Reflection: opens with my own reason for building it (moving in with my girlfriend,
+  easier than paper cutouts), lightly edited, then a short part from the build log
+  about the workflow and what broke.
