@@ -113,7 +113,7 @@ const cards = [
     link: "https://github.com/SZBro/rt-forecast/blob/main/docs/results.md",
     repo: "https://github.com/SZBro/rt-forecast",
     log: "https://github.com/SZBro/rt-forecast/blob/main/LOG.md",
-    reflection: "",
+    reflection: "This week we finally got into the models and tried to make model training work. The hard part with models is that an error usually shows up hours later, after the model has trained. Testing is easy and fairly fast, but training is the slow, difficult part: any mistake in the data or the process can send hours of work down the drain. That's what happened to us as new data scientists. Overall, I don't think we have a model powerful enough to “beat” the prediction market. The project depends on AI, and being new to this part may have been our limit: Claude can only help so much when we don't know what we don't know. As mentioned in class, developers can use AI to build projects fast, while many people just use it for quick answers. The same goes for data science, to some extent.",
     status: "live"
   },
   {
